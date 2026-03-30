@@ -21,7 +21,7 @@ const userSchema = new Schema(
       type: String,
     },
     resetPasswordExpire: {
-      type: String,
+      type: Date,
     },
     lastLoginIP: {
       type: String,

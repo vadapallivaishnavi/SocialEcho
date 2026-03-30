@@ -153,6 +153,15 @@ const SignIn = () => {
               autoComplete="off"
             />
           </div>
+
+          <div className="flex justify-end mt-2">
+            <Link
+              to="/forgot-password"
+              className="text-sm text-blue-500 hover:underline"
+            >
+              Forgot Password?
+            </Link>
+          </div>
           <div className="mt-6">
             <button
               disabled={loading}

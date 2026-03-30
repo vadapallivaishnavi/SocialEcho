@@ -40,10 +40,10 @@ const createPost = async (req, res) => {
 
     // ✅ Create post with category
     const newPost = await Post.create({
-      communityId,
+      community: communityId,
       content,
       category: topCategory,
-      userId,
+      user: userId,
       fileUrl,
       fileType,
     });

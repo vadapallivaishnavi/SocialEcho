@@ -15,6 +15,8 @@ import { publicRoutes, privateRoutes } from "./routes";
 
 import PrivateRoute from "./PrivateRoute";
 import SignIn from "./pages/SignIn";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
 
 const AdminPanel = lazy(() => import("./pages/AdminPanel"));
 const AdminSignIn = lazy(() => import("./pages/AdminSignIn"));
@@ -42,6 +44,14 @@ const App = () => {
           path="/signin"
           element={userData ? <Navigate to="/" /> : <SignIn />}
         />
+        <Route
+          path="/forgot-password"
+          element={<ForgotPassword />}
+        />
+        <Route
+          path="/reset-password/:token"
+          element={<ResetPassword />}
+       />
 
         <Route
           path="/admin/signin"

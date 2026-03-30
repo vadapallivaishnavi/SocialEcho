@@ -7,6 +7,7 @@ const formatCreatedAt = require("../utils/timeConverter");
 const { sendSecurityAlert } = require("../services/email.service");
 const crypto = require("crypto");
 const { sendPasswordResetEmail } = require("../services/email.service");
+const User = require("../models/user.model");
 
 const types = {
   NO_CONTEXT_DATA: "no_context_data",
@@ -388,34 +389,43 @@ const verifyContextData = async (req, existingUser) => {
     return types.ERROR;
   }
 };
+
+
 const forgotPassword = async (req, res) => {
   try {
 
-    const { email } = req.body;
-
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email: req.body.email });
 
     if (!user) {
-      return res.status(404).json({ message: "User not found" });
+      return res.status(404).json({
+        message: "User not found"
+      });
     }
 
+    // Generate token
     const resetToken = crypto.randomBytes(20).toString("hex");
 
-    const resetPasswordToken = crypto
+    // Hash token before saving
+    const hashedToken = crypto
       .createHash("sha256")
       .update(resetToken)
       .digest("hex");
 
-    user.resetPasswordToken = resetPasswordToken;
-    user.resetPasswordExpire = Date.now() + 15 * 60 * 1000;
+    user.resetPasswordToken = hashedToken;
+    user.resetPasswordExpire = Date.now() + 10 * 60 * 1000; // 10 minutes
 
     await user.save();
 
-    const resetLink = `http://localhost:3000/reset-password/${resetToken}`;
+    // Reset URL for frontend
+    const resetUrl = `http://localhost:3000/reset-password/${resetToken}`;
 
-    await sendPasswordResetEmail(user.email, resetLink);
+    console.log("Reset URL:", resetUrl);
 
-    res.status(200).json({
+    // Send email (your existing mail code)
+    // Example:
+    // sendEmail(user.email, resetUrl)
+    await sendPasswordResetEmail(user.email, resetUrl)
+    res.json({
       message: "Password reset email sent"
     });
 
@@ -712,5 +722,7 @@ module.exports = {
   deleteContextAuthData,
   blockContextAuthData,
   unblockContextAuthData,
+  forgotPassword,
+  resetPassword,
   types,
 };
