@@ -37,7 +37,8 @@ db.connect().catch((err) =>
   console.error("Error connecting to database:", err)
 );
 
-app.use(cors());
+app.use(cors({origin: process.env.CLIENT_URL,
+  credentials: true}));
 app.use(morgan("dev"));
 app.use("/assets/userFiles", express.static(__dirname + "/assets/userFiles"));
 app.use(
